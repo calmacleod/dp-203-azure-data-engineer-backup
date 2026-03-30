@@ -79,7 +79,7 @@ while ($stop -ne 1){
     write-host "Trying $Region..."
     # Check that the required SKU is available
     $skuOK = 1
-    $skus = Get-AzComputeResourceSku $Region | Where-Object {$_.ResourceType -eq "VirtualMachines" -and $_.Name -eq "standard_ds3_v2"}
+    $skus = Get-AzComputeResourceSku $Region | Where-Object {$_.ResourceType -eq "VirtualMachines" -and $_.Name -eq "standard_d4s_v3"}
     if ($skus.length -gt 0)
     {
         $r = $skus.Restrictions
@@ -93,7 +93,7 @@ while ($stop -ne 1){
     $available_quota = 0
     if ($skuOK -eq 1)
     {
-        $quota = @(Get-AzVMUsage -Location $Region).where{$_.name.LocalizedValue -match 'Standard DSv2 Family vCPUs'}
+        $quota = @(Get-AzVMUsage -Location $Region).where{$_.name.LocalizedValue -match 'Standard DSv4 Family vCPUs'}
         $cores =  $quota.currentvalue
         $maxcores = $quota.limit
         write-host "$cores of $maxcores cores in use."
